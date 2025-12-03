@@ -14,9 +14,16 @@ print("\nFirst few rows before preprocessing:")
 print(df.head())
 
 # Convert fit_status from text to numeric: Fit -> 1, Not Fit -> 0
-# Only map if values are strings (to avoid remapping numeric values)
+# Be robust to casing/formatting (e.g. 'fit', 'Fit', 'not fit', 'not_fit')
 if df['fit_status'].dtype == object:
-    df['fit_status'] = df['fit_status'].map({'Fit': 1, 'Not Fit': 0})
+    s = df['fit_status'].astype(str).str.strip().str.lower()
+    df['fit_status'] = s.map({
+        'fit': 1,
+        'not fit': 0,
+        'not_fit': 0,
+        'notfit': 0,
+        'not': 0,
+    })
 
 print("\nValue counts for fit_status after mapping:")
 print(df['fit_status'].value_counts())

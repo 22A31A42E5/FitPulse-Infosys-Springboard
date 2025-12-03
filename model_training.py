@@ -3,6 +3,7 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score
+import pickle
 
 # Reuse preprocessing by importing the script (it standardizes `fitness_data.csv`)
 import data_preprocessing
@@ -31,4 +32,11 @@ model.fit(X_train, y_train)
 # Print a single simple metric
 acc = accuracy_score(y_test, model.predict(X_test))
 print(f"Training complete — accuracy: {acc:.3f}") #need 3 decimal places of accuracy
+
+# Save trained model and feature order using pickle into a .h5 file in the same folder
+model_file = 'fitness_model.h5'
+with open(model_file, 'wb') as f:
+    pickle.dump({'model': model, 'features': feature_cols}, f)
+
+print(f"Saved trained model to '{model_file}'.")
 

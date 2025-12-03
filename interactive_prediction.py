@@ -1,9 +1,14 @@
-#Sowmya
+# Sowmya
 import pandas as pd
-import model_training
+import pickle
 
-features = model_training.feature_cols
-model = model_training.model
+# Load saved model and feature order
+model_file = 'fitness_model.h5'
+with open(model_file, 'rb') as f:
+    data = pickle.load(f)
+
+model = data['model']
+features = data['features']
 
 vals = []
 for feat in features:
@@ -15,7 +20,4 @@ for feat in features:
 
 user_df = pd.DataFrame([vals], columns=features)
 pred = model.predict(user_df)[0]
-if pred == 1:   
-    print("Predicted Fitness Status: Fit")
-else:
-    print("Predicted Fitness Status: Not Fit")
+print("Predicted Fitness Status: Fit" if pred == 1 else "Predicted Fitness Status: Not Fit")
